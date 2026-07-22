@@ -164,6 +164,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ab8bdfbb4ac147409e69ab517707737, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Controller_Tracker
+  projection_targetFallback: {fileID: 857535738}
+  tracking_speed: 0.02
   tower_ancillary: {fileID: 1933672631}
   tower_hinge: {fileID: 1480405144}
   tower_ringX: {fileID: 1962341572}
@@ -477,6 +479,7 @@ Transform:
   - {fileID: 1480405144}
   - {fileID: 1933672631}
   - {fileID: 1414374860}
+  - {fileID: 857535738}
   m_Father: {fileID: 6826553}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &394209971
@@ -1071,6 +1074,37 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!1 &857535737
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 857535738}
+  m_Layer: 0
+  m_Name: Telescope Default Pos
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &857535738
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 857535737}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: 0.92387956, w: 0.3826835}
+  m_LocalPosition: {x: 0.5586144, y: 2.5586143, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 281655842}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
 --- !u!1 &868703351
 GameObject:
   m_ObjectHideFlags: 0
