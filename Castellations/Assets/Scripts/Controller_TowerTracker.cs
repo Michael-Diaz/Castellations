@@ -8,7 +8,7 @@ public class Controller_TowerTracker : MonoBehaviour
     private Vector3 projection_target;
     private GameObject projection_targetVisual;
 
-    [SerializeField] private Vector3 projection_targetOverride;
+    private Vector3 projection_targetOverride;
     [SerializeField] private Transform projection_targetFallback;
 
     [Header("Tracking Variables")]
