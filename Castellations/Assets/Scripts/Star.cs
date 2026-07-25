@@ -25,7 +25,6 @@ public class Star : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
     }
 
     public void Initialize(RectTransform ref_canvas)
@@ -58,6 +57,9 @@ public class Star : MonoBehaviour
             Vector3 pos_viewPort = Camera.main.WorldToViewportPoint(transform.position);
             star_button.GetComponent<RectTransform>().anchoredPosition = new Vector2(pos_viewPort.x * star_buttonCanvas.sizeDelta.x,
                                                                                      pos_viewPort.y * star_buttonCanvas.sizeDelta.y);
+
+            float star_buttonSize = (10.0f / Vector3.Distance(transform.position, Camera.main.transform.position)) * 15.0f;
+            star_button.GetComponent<RectTransform>().sizeDelta = Vector2.one * star_buttonSize;
         }
     }
 
@@ -88,6 +90,7 @@ public class Star : MonoBehaviour
             if (star_button == null)
             {
                 star_button = Instantiate(star_buttonPrefab, star_buttonCanvas);
+                star_button.GetComponent<UI_StarButton>().Initialize(transform, star_buttonCanvas);
                 star_buttonVisual = star_button.GetComponent<Image>();
             }
 

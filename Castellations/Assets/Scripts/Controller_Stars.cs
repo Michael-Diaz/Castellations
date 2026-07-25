@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Controller_Stars : MonoBehaviour
 {
@@ -20,6 +21,10 @@ public class Controller_Stars : MonoBehaviour
 
     private List<Star> stars;
     private bool are_starsFallen;
+
+    private InputAction action_press;
+    private InputAction action_delta;
+    private bool is_dragging;
 
     [SerializeField] private bool test_runMethod;
 
@@ -45,9 +50,29 @@ public class Controller_Stars : MonoBehaviour
         tower.SetTrackingPoint(new Vector3(0.0f, 1.0f, -0.4f));
     }
 
+    private void Awake()
+    {
+        action_press = new InputAction(name: "Press", binding: "<Mouse>/rightButton");
+        action_press.performed += context => is_dragging = true;
+        action_press.canceled += context => is_dragging = false;
+
+        action_delta = new InputAction(name: "Delta", binding: "<Pointer>/delta");
+    }
+
     // Update is called once per frame
     void Update()
     {
+        if (is_dragging)
+        {
+            Vector2 delta = action_delta.ReadValue<Vector2>();
+
+            float input_x = delta.x * 0.2f;
+            float input_y = delta.y * 0.2f;
+
+            star_containerMoving.Rotate(Vector3.up, -input_x, Space.World);
+            star_containerMoving.Rotate(Vector3.right, input_y, Space.World);
+        }
+
         if (test_runMethod)
         {
             TestMethod();
@@ -64,24 +89,46 @@ public class Controller_Stars : MonoBehaviour
     {
         tower.ToggleTrackingOverride(!are_starsFallen);
 
-        foreach (Star star in stars)
-        {
-            star.ChangeHeight();
-        }
-
-        yield return new WaitForSeconds(2.5f);
-
+        // Change the height of the stars
+        // If they are already fallen, unparent them from the moving container before they move
+        // Also reset the rotation of the moving container
         foreach (Star star in stars)
         {
             if (are_starsFallen)
                 star.transform.parent = star_container;
-            else
-                star.transform.parent = star_containerMoving;
+
+            star.ChangeHeight();
         }
 
         if (are_starsFallen)
             star_containerMoving.rotation = Quaternion.identity;
 
+        yield return new WaitForSeconds(2.5f);
+
+        // If the stars have just fallen, parent them to the moving container
+        if (!are_starsFallen)
+        {
+            foreach (Star star in stars)
+                star.transform.parent = star_containerMoving;
+        }
+
+        // Modify state of whether or not stars are fallen
+        // Enable or disable the manual rotation of the moving container respectively
         are_starsFallen = !are_starsFallen;
+        ToggleDragRotation(are_starsFallen);
+    }
+
+    private void ToggleDragRotation(bool is_rotatable)
+    {
+        if (is_rotatable)
+        {
+            action_press.Enable();
+            action_delta.Enable();
+        }
+        else
+        {
+            action_press.Disable();
+            action_delta.Disable();
+        }
     }
 }
