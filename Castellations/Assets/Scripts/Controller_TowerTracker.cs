@@ -38,7 +38,9 @@ public class Controller_TowerTracker : MonoBehaviour
         // Destroy(projection_targetVisual.GetComponent<Collider>());
 
         if (!is_initialized)
-            Debug.LogWarning($"Issue with Controller_Tracker component initialization on GameObject \"{gameObject.name}\"");
+        {
+            // Debug.LogWarning($"Issue with Controller_Tracker component initialization on GameObject \"{gameObject.name}\"");
+        }
     }
 
     // Update is called once per frame

@@ -1067,6 +1067,7 @@ GameObject:
   - component: {fileID: 721338480}
   - component: {fileID: 721338479}
   - component: {fileID: 721338478}
+  - component: {fileID: 721338482}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -1158,6 +1159,22 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &721338482
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 721338477}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b23957e9708cab247bff6068baf52e99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Controller_Constellation
+  constellation_prefabLine: {fileID: 219470481100822139, guid: 3d5a7f2df849d4a4e967aa2ade5ee23e, type: 3}
+  constellation_container: {fileID: 5971816}
+  constellation_countMax: 3
+  test_runMethod: 0
 --- !u!1 &728922917
 GameObject:
   m_ObjectHideFlags: 0

@@ -101,10 +101,8 @@ public class UI_StarButton : MonoBehaviour
     {
         // Code for when the button is pressed, not held
         if (!is_dragging)
-        {
-            
-        }
-            
+            star_canvas.GetComponent<Controller_Constellation>().ClickStar(gameObject.GetComponent<RectTransform>());
+
         is_dragging = false;
         is_held = false; 
     }
