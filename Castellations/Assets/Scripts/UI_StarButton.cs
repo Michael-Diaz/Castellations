@@ -2,14 +2,17 @@ using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class UI_StarButton : MonoBehaviour
 {
     private Transform star;
     private RectTransform star_canvas;
+    private Image star_selectionIndicator;
 
     private Vector3 star_posOffset;
 
+    [SerializeField] private float dragging_timerActivation;
     private float dragging_timer;
     private Plane dragging_plane;
 
@@ -53,6 +56,7 @@ public class UI_StarButton : MonoBehaviour
     {
         star = ref_star;
         star_canvas = ref_canvas;
+        star_selectionIndicator = transform.parent.GetChild(transform.GetSiblingIndex() - 1).GetChild(0).GetComponent<Image>();
     }
 
     // Update is called once per frame
@@ -93,7 +97,7 @@ public class UI_StarButton : MonoBehaviour
         }
 
         // Set a timer to know when dragging behavior has began once registering OnPointerDown
-        dragging_timer = 0.10f;
+        dragging_timer = dragging_timerActivation;
         is_held = true;
     }
 
@@ -105,5 +109,10 @@ public class UI_StarButton : MonoBehaviour
 
         is_dragging = false;
         is_held = false; 
+    }
+
+    public void ToggleIndicator(bool star_selectionIndicatorIsActive)
+    {
+        star_selectionIndicator.color = new Color(1.0f, 0.854902f, 0.0f, star_selectionIndicatorIsActive ? 1.0f : 0.0f);
     }
 }

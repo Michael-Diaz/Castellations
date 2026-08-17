@@ -45,9 +45,20 @@ public class Controller_Constellation : MonoBehaviour
         // if a star is clicked, check if we're actively dealing with a line
         if (is_drawingLine)
         {
+            constellation_pointsLineActive.line_start.GetComponent<UI_StarButton>().ToggleIndicator(false);
+
             // Complete the line
             if (constellation_star == constellation_pointsLineActive.line_start)
+            {
+                Destroy(constellation_prefabLineActive);
+
+                constellation_prefabLineActive = null;
+                constellation_pointsLineActive.line_start = null;
+
+                is_drawingLine = false;
+
                 return;
+            }
 
             constellation_pointsLineActive.line_end = constellation_star;
 
@@ -91,6 +102,8 @@ public class Controller_Constellation : MonoBehaviour
 
             constellation_pointsLineActive = new ConstellationLine();
             constellation_pointsLineActive.line_start = constellation_star;
+
+            constellation_star.GetComponent<UI_StarButton>().ToggleIndicator(true);
         }     
     }
 

@@ -59,7 +59,12 @@ public class Star : MonoBehaviour
                                                                                      pos_viewPort.y * star_buttonCanvas.sizeDelta.y);
 
             float star_buttonSize = (10.0f / Vector3.Distance(transform.position, Camera.main.transform.position)) * 15.0f;
-            star_button.GetComponent<RectTransform>().sizeDelta = Vector2.one * star_buttonSize;
+
+            star_button.transform.GetChild(0).GetComponent<RectTransform>().sizeDelta = Vector2.one * star_buttonSize * (17.5f / 15.0f);
+            star_button.transform.GetChild(0).GetChild(0).GetComponent<RectTransform>().sizeDelta = Vector2.one * star_buttonSize * (25.0f / 15.0f);
+            star_button.transform.GetChild(1).GetComponent<RectTransform>().sizeDelta = Vector2.one * star_buttonSize;
+
+            // star_button.GetComponent<RectTransform>().localScale = (Vector2.one * star_buttonSize / 15.0f); // This works for scale, BUT you'll need to recalculate the Update() math in UI_StarLine
         }
     }
 
@@ -90,8 +95,8 @@ public class Star : MonoBehaviour
             if (star_button == null)
             {
                 star_button = Instantiate(star_buttonPrefab, star_buttonCanvas);
-                star_button.GetComponent<UI_StarButton>().Initialize(transform, star_buttonCanvas);
-                star_buttonVisual = star_button.GetComponent<Image>();
+                star_button.transform.GetChild(1).GetComponent<UI_StarButton>().Initialize(transform, star_buttonCanvas);
+                star_buttonVisual = star_button.transform.GetChild(1).GetComponent<Image>();
             }
 
             star_button.SetActive(true);
